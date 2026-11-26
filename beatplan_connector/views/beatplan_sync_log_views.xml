@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_beatplan_sync_log_list" model="ir.ui.view">
+        <field name="name">beatplan.sync.log.list</field>
+        <field name="model">beatplan.sync.log</field>
+        <field name="arch" type="xml">
+            <list create="false" decoration-danger="state == 'error'" decoration-warning="state == 'warning'">
+                <field name="create_date" string="When"/>
+                <field name="step"/>
+                <field name="name"/>
+                <field name="created_count"/>
+                <field name="updated_count"/>
+                <field name="skipped_count"/>
+                <field name="state" widget="badge"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_beatplan_sync_log_form" model="ir.ui.view">
+        <field name="name">beatplan.sync.log.form</field>
+        <field name="model">beatplan.sync.log</field>
+        <field name="arch" type="xml">
+            <form create="false" edit="false">
+                <sheet>
+                    <group>
+                        <field name="create_date" string="When"/>
+                        <field name="step"/>
+                        <field name="name"/>
+                        <field name="state"/>
+                        <field name="created_count"/>
+                        <field name="updated_count"/>
+                        <field name="skipped_count"/>
+                    </group>
+                    <field name="message"/>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_beatplan_sync_log" model="ir.actions.act_window">
+        <field name="name">Beatplan sync log</field>
+        <field name="res_model">beatplan.sync.log</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <record id="action_beatplan_sync_now" model="ir.actions.server">
+        <field name="name">Beatplan: sync now</field>
+        <field name="model_id" ref="model_beatplan_sync"/>
+        <field name="state">code</field>
+        <field name="code">model.run_all()
+action = env["ir.actions.act_window"]._for_xml_id("beatplan_connector.action_beatplan_sync_log")</field>
+    </record>
+
+    <menuitem id="menu_beatplan_root" name="Beatplan" parent="sale.menu_sale_config" sequence="90"
+              groups="sales_team.group_sale_manager"/>
+    <menuitem id="menu_beatplan_sync_now" name="Sync now" parent="menu_beatplan_root"
+              action="action_beatplan_sync_now" sequence="10"/>
+    <menuitem id="menu_beatplan_sync_log" name="Sync log" parent="menu_beatplan_root"
+              action="action_beatplan_sync_log" sequence="20"/>
+</odoo>

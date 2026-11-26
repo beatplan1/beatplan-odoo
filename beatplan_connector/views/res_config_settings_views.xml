@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_config_settings_view_form_beatplan" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.beatplan</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="sale.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//app[@name='sale_management']" position="inside">
+                <block title="Beatplan field sales app" name="beatplan_block">
+                    <setting id="beatplan_connection" string="Connection"
+                             help="Your Beatplan Supabase project. The service key stays on this server.">
+                        <div class="content-group">
+                            <div class="row mt8">
+                                <label for="beatplan_url" class="col-lg-4 o_light_label"/>
+                                <field name="beatplan_url" placeholder="https://xxxx.supabase.co"/>
+                            </div>
+                            <div class="row">
+                                <label for="beatplan_service_key" class="col-lg-4 o_light_label"/>
+                                <field name="beatplan_service_key" password="True"/>
+                            </div>
+                            <div class="row">
+                                <label for="beatplan_default_area" class="col-lg-4 o_light_label"/>
+                                <field name="beatplan_default_area"/>
+                            </div>
+                            <div class="mt8">
+                                <button name="action_beatplan_test" type="object" string="Test connection" class="btn-link" icon="oi-arrow-right"/>
+                                <button name="action_beatplan_sync_now" type="object" string="Sync now" class="btn-link" icon="oi-arrow-right"/>
+                            </div>
+                        </div>
+                    </setting>
+                    <setting id="beatplan_push" string="Odoo to Beatplan"
+                             help="Customers marked 'Beatplan dealer' and products marked 'Sell in Beatplan'.">
+                        <div class="content-group">
+                            <div><field name="beatplan_push_customers"/><label for="beatplan_push_customers" class="o_light_label"/></div>
+                            <div><field name="beatplan_push_products"/><label for="beatplan_push_products" class="o_light_label"/></div>
+                            <div><field name="beatplan_products_all_areas"/><label for="beatplan_products_all_areas" class="o_light_label"/></div>
+                            <div><field name="beatplan_push_invoices"/><label for="beatplan_push_invoices" class="o_light_label"/></div>
+                        </div>
+                    </setting>
+                    <setting id="beatplan_pull_orders" string="Orders from Beatplan"
+                             help="Orders your team has approved in Beatplan become Odoo sale orders.">
+                        <div class="content-group">
+                            <div><field name="beatplan_pull_orders"/><label for="beatplan_pull_orders" class="o_light_label"/></div>
+                            <div><field name="beatplan_confirm_orders"/><label for="beatplan_confirm_orders" class="o_light_label"/></div>
+                            <div><field name="beatplan_create_customers"/><label for="beatplan_create_customers" class="o_light_label"/></div>
+                            <div class="row mt8">
+                                <label for="beatplan_order_statuses" class="col-lg-4 o_light_label"/>
+                                <field name="beatplan_order_statuses"/>
+                            </div>
+                            <div class="row">
+                                <label for="beatplan_lookback_days" class="col-lg-4 o_light_label"/>
+                                <field name="beatplan_lookback_days"/>
+                            </div>
+                        </div>
+                    </setting>
+                    <setting id="beatplan_pull_payments" string="Collections from Beatplan"
+                             help="Collections validated by accounts in Beatplan become customer payments.">
+                        <div class="content-group">
+                            <div><field name="beatplan_pull_payments"/><label for="beatplan_pull_payments" class="o_light_label"/></div>
+                            <div><field name="beatplan_post_payments"/><label for="beatplan_post_payments" class="o_light_label"/></div>
+                            <div class="row mt8">
+                                <label for="beatplan_payment_journal_id" class="col-lg-4 o_light_label"/>
+                                <field name="beatplan_payment_journal_id"/>
+                            </div>
+                        </div>
+                    </setting>
+                </block>
+            </xpath>
+        </field>
+    </record>
+</odoo>

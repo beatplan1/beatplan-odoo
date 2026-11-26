@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_partner_form_beatplan" model="ir.ui.view">
+        <field name="name">res.partner.form.beatplan</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//page[@name='sales_purchases']//group[@name='sale']" position="inside">
+                <field name="beatplan_sync"/>
+                <field name="beatplan_area" invisible="not beatplan_sync"/>
+                <field name="beatplan_id" invisible="not beatplan_id"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_res_partner_filter_beatplan" model="ir.ui.view">
+        <field name="name">res.partner.search.beatplan</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_res_partner_filter"/>
+        <field name="arch" type="xml">
+            <filter name="inactive" position="before">
+                <filter string="Beatplan dealers" name="beatplan_dealers" domain="[('beatplan_sync', '=', True)]"/>
+            </filter>
+        </field>
+    </record>
+
+    <record id="action_partner_beatplan_enable" model="ir.actions.server">
+        <field name="name">Send to Beatplan</field>
+        <field name="model_id" ref="base.model_res_partner"/>
+        <field name="binding_model_id" ref="base.model_res_partner"/>
+        <field name="binding_view_types">list</field>
+        <field name="state">code</field>
+        <field name="code">records.write({"beatplan_sync": True})</field>
+    </record>
+</odoo>

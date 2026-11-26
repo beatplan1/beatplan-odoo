@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="ir_cron_beatplan_sync" model="ir.cron">
+        <field name="name">Beatplan: sync customers, products, orders and collections</field>
+        <field name="model_id" ref="model_beatplan_sync"/>
+        <field name="state">code</field>
+        <field name="code">model._cron_run()</field>
+        <field name="interval_number">15</field>
+        <field name="interval_type">minutes</field>
+        <field name="active">False</field>
+    </record>
+</odoo>

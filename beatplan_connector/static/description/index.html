@@ -1,0 +1,54 @@
+<section class="oe_container">
+  <div class="oe_row oe_spaced">
+    <h2 class="oe_slogan" style="color:#0f3d2e;">Beatplan Field Sales Connector</h2>
+    <h3 class="oe_slogan">Your reps take orders and collections in the field. Odoo gets them as sale orders and payments.</h3>
+    <p style="max-width:780px;margin:0 auto;">
+      Beatplan is a field sales app (Android, iPhone and web) for companies whose reps visit dealers and shops:
+      daily visit plans, GPS-checked visits with photos, orders, collections and manager reports.
+      It runs on your own Supabase project and is bought once, with full source code.
+      This module connects it to Odoo, so the office never re-types what the field team entered.
+    </p>
+  </div>
+</section>
+
+<section class="oe_container">
+  <div class="oe_row oe_spaced">
+    <h3>What syncs</h3>
+    <table class="table table-bordered" style="max-width:820px;margin:0 auto;">
+      <thead><tr><th>From</th><th>To</th><th>What</th></tr></thead>
+      <tbody>
+        <tr><td>Odoo customers</td><td>Beatplan dealer directory</td><td>Customers you mark <em>Beatplan dealer</em>, with phone and area. Dealers your reps already added are linked, not duplicated.</td></tr>
+        <tr><td>Odoo products</td><td>Beatplan product list</td><td>Products you mark <em>Sell in Beatplan</em> (SKU + pack size), switched on in every area or only where you choose.</td></tr>
+        <tr><td>Beatplan orders</td><td>Odoo sale orders</td><td>Only orders your team approved. Lines, quantities, Beatplan prices (or your Odoo prices), discount policy and notes. Optionally confirmed.</td></tr>
+        <tr><td>Beatplan collections</td><td>Odoo customer payments</td><td>Only collections validated by accounts in Beatplan, on the journal you choose. Optionally posted.</td></tr>
+        <tr><td>Odoo invoices</td><td>Beatplan orders</td><td>The invoice number appears on the order in the reps' app.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="oe_container">
+  <div class="oe_row oe_spaced">
+    <h3>Setup (about 10 minutes)</h3>
+    <ol style="max-width:780px;margin:0 auto;">
+      <li>Install the module. Go to <strong>Sales &gt; Configuration &gt; Settings &gt; Beatplan field sales app</strong>.</li>
+      <li>Paste your Supabase project URL and service role key. Click <strong>Test connection</strong>.</li>
+      <li>Mark customers as <em>Beatplan dealer</em> and products as <em>Sell in Beatplan</em> (bulk action available in list views).</li>
+      <li>Click <strong>Sync now</strong>, then switch on the scheduled action <em>Beatplan: sync…</em> (every 15 minutes by default).</li>
+    </ol>
+    <p style="max-width:780px;margin:12px auto 0;">Every run is written to <strong>Sales &gt; Configuration &gt; Beatplan &gt; Sync log</strong>, including anything skipped and why (for example, an order for a product that is not linked in Odoo). Running it twice never creates duplicates.</p>
+  </div>
+</section>
+
+<section class="oe_container">
+  <div class="oe_row oe_spaced">
+    <h3>Good to know</h3>
+    <ul style="max-width:780px;margin:0 auto;">
+      <li>Requires a Beatplan installation (your own Supabase project). Live demo, no sign-up: <a href="https://demo.beatplan.app" target="_blank">demo.beatplan.app</a>. Details and pricing: <a href="https://beatplan.app" target="_blank">beatplan.app</a>.</li>
+      <li>The service key is stored on your Odoo server only; it is never sent to browsers or phones.</li>
+      <li>Orders still under review in Beatplan are never imported. Collection amounts are taken in your company currency.</li>
+      <li>Needs Sales and Invoicing. Works on Odoo Community and Enterprise, on-premise and Odoo.sh.</li>
+      <li>Questions: <a href="mailto:hello@beatplan.app">hello@beatplan.app</a></li>
+    </ul>
+  </div>
+</section>
